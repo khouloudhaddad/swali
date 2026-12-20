@@ -2,22 +2,29 @@ import { useState } from "react";
 import { Button } from "../ui/button";
 import { ArrowUp } from "lucide-react";
 
-export function Composer({onSend} : { onSend: (text: string) => void}){
+export function Composer({
+    onSend,
+    busy,
+
+}: {
+    onSend: (text: string) => void,
+    busy: boolean
+}) {
     const [text, setText] = useState('');
 
-    function submit(){
-        if(!text.trim()) return;
+    function submit() {
+        if (!text.trim() || busy) return;
         onSend(text.trim());
         setText('');
     }
 
     return (
         <form
-        onSubmit={(event)=> {
-            event.preventDefault();
-            submit();
-        }}
-        className="mx-auto mb-4 flex w-full max-w-3xl items-end rounded-3xl border bg-background p-2 shadow-sm"
+            onSubmit={(event) => {
+                event.preventDefault();
+                submit();
+            }}
+            className="mx-auto mb-4 flex w-full max-w-3xl items-end rounded-3xl border bg-background p-2 shadow-sm"
         >
             <textarea
                 name="message"
