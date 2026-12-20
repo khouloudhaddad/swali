@@ -1,5 +1,7 @@
 import { ChatState, ChatStatus, UIMessage } from "ai";
 import { Thinking } from "./thinking";
+import { Markdown } from "./markdown";
+import { useEffect, useRef } from "react";
 
 export type ChatMessage = {
     id: string;
@@ -14,6 +16,12 @@ function textOf(message: UIMessage) {
 }
 
 export function MessageList({ messages, status }: { messages: UIMessage[], status: ChatStatus }) {
+    const end = useRef<HTMLDListElement>(null);
+
+    useEffect(()=> {
+        end.current?.scrollIntoView({ behavior: 'smooth'});
+    }, [messages]);
+
     return (
         <div className="flex-1 overflow-y-auto">
             <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8">
@@ -26,12 +34,11 @@ export function MessageList({ messages, status }: { messages: UIMessage[], statu
                             {textOf(message)}
                         </div>
                     ) : (
-                        <div key={message.id} className="leading-7">
-                            {textOf(message)}
-                        </div>
+                        <Markdown key={message.id}>{textOf(message)}</Markdown>
                     ),
                 )}
                 {status === 'submitted' && <Thinking />}
+                <div ref={end} />
             </div>
         </div>
     );
