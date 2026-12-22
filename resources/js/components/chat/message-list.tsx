@@ -1,7 +1,7 @@
-import { ChatStatus, UIMessage } from "ai";
-import { Thinking } from "./thinking";
-import { Markdown } from "./markdown";
-import { useEffect, useRef } from "react";
+import { ChatStatus, UIMessage } from 'ai';
+import { Thinking } from './thinking';
+import { Markdown } from './markdown';
+import { useEffect, useRef } from 'react';
 
 export type ChatMessage = {
     id: string;
@@ -15,11 +15,17 @@ function textOf(message: UIMessage) {
         .join('');
 }
 
-export function MessageList({ messages, status }: { messages: UIMessage[], status: ChatStatus }) {
+export function MessageList({
+    messages,
+    status,
+}: {
+    messages: UIMessage[];
+    status: ChatStatus;
+}) {
     const end = useRef<HTMLDivElement>(null);
 
-    useEffect(()=> {
-        end.current?.scrollIntoView({ behavior: 'smooth'});
+    useEffect(() => {
+        end.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages]);
 
     return (

@@ -10,7 +10,7 @@ export function Markdown({ children }: { children: string }) {
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 rehypePlugins={[rehypeHighlight]}
-                components={{pre: CodeBlock}}
+                components={{ pre: CodeBlock }}
             >
                 {children}
             </ReactMarkdown>
