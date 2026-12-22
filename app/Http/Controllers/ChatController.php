@@ -64,7 +64,7 @@ class ChatController extends Controller
             ->then(function () use ($isNew, $conversation, $chat) {
                 // First answer done: name the chat.
                 if ($isNew) {
-                    rescue(fn() => $conversation->update([
+                    rescue(fn () => $conversation->update([
                         'title' => Str::limit(
                             (new TitleWriter)
                                 ->prompt($chat->message()->content)
