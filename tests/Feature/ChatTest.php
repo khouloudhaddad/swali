@@ -3,6 +3,7 @@
 use App\Ai\Agents\Assistant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 
 uses(RefreshDatabase::class);
 
@@ -20,7 +21,7 @@ test('an answer streams back', function () {
     Assistant::fake(['Habari! How can I help?']);
 
     $response = $this->actingAs(User::factory()->create())
-        ->post('/chat/stream', ['messages' => [[
+        ->post('/chat/stream', ['id' => (string) Str::uuid7(), 'messages' => [[
             'id' => 'msg_1',
             'role' => 'user',
             'parts' => [['type' => 'text', 'text' => 'Hello!']],
