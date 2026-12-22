@@ -7,11 +7,7 @@ const suggestions = [
     'Fix this SQL: SELECT * FORM users',
 ];
 
-export function EmptyState({
-    onPick,
-}: {
-    onPick: (text: string) => void;
-}) {
+export function EmptyState({ onPick }: { onPick: (text: string) => void }) {
     const { auth } = usePage().props;
 
     return (

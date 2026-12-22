@@ -1,12 +1,12 @@
-import { Head, router } from "@inertiajs/react";
-import { index, stream } from "@/routes/chat";
-import { MessageList } from "@/components/chat/message-list";
-import { Composer } from "@/components/chat/composer";
-import { EmptyState } from "@/components/chat/empty-state";
-import { useChat } from "@ai-sdk/react";
-import { xsrfHeader } from "@/lib/csrf";
+import { Head, router } from '@inertiajs/react';
+import { index, stream } from '@/routes/chat';
+import { MessageList } from '@/components/chat/message-list';
+import { Composer } from '@/components/chat/composer';
+import { EmptyState } from '@/components/chat/empty-state';
+import { useChat } from '@ai-sdk/react';
+import { xsrfHeader } from '@/lib/csrf';
 import { DefaultChatTransport } from 'ai';
-import type { UIMessage } from "ai";
+import type { UIMessage } from 'ai';
 
 type Props = {
     id: string;
@@ -14,7 +14,7 @@ type Props = {
 };
 
 export default function ChatPage(props: Props) {
-    return <Chat key={props.id} {...props} />
+    return <Chat key={props.id} {...props} />;
 }
 
 function Chat({ id, messages: saved }: Props) {
@@ -31,7 +31,6 @@ function Chat({ id, messages: saved }: Props) {
             }
         },
     });
-
 
     function send(text: string) {
         void sendMessage({ text });

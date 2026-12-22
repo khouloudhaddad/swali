@@ -1,14 +1,13 @@
-import { useState } from "react";
-import { Button } from "../ui/button";
-import { ArrowUp } from "lucide-react";
+import { useState } from 'react';
+import { Button } from '../ui/button';
+import { ArrowUp } from 'lucide-react';
 
 export function Composer({
     onSend,
     busy,
-
 }: {
-    onSend: (text: string) => void,
-    busy: boolean
+    onSend: (text: string) => void;
+    busy: boolean;
 }) {
     const [text, setText] = useState('');
 
