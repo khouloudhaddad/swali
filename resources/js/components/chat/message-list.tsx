@@ -1,4 +1,4 @@
-import { ChatState, ChatStatus, UIMessage } from "ai";
+import { ChatStatus, UIMessage } from "ai";
 import { Thinking } from "./thinking";
 import { Markdown } from "./markdown";
 import { useEffect, useRef } from "react";
