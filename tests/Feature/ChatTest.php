@@ -8,7 +8,7 @@ use Illuminate\Support\Str;
 
 uses(RefreshDatabase::class);
 
-beforeEach(fn() => TitleWriter::fake(['Meeting Neema']));
+beforeEach(fn () => TitleWriter::fake(['Meeting Neema']));
 
 test('guests go to the login page', function () {
     $this->get('/chat')->assertRedirect('/login');

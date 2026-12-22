@@ -7,11 +7,11 @@ use App\Ai\Agents\TitleWriter;
 use App\Models\Conversation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 use Laravel\Ai\Responses\StreamableAgentResponse;
 use Laravel\Ai\Vercel\Vercel;
-use Illuminate\Support\Str;
 
 class ChatController extends Controller
 {
@@ -19,7 +19,7 @@ class ChatController extends Controller
     {
         return Inertia::render('chat', [
             'id' => (string) Str::uuid7(),
-            'messages' => []
+            'messages' => [],
 
         ]);
     }
@@ -89,7 +89,7 @@ class ChatController extends Controller
             'id' => $conversation->id,
             'messages' => Vercel::toUiMessages(
                 $conversation->messages()->orderBy('id')->get()
-            )
+            ),
         ]);
     }
 
