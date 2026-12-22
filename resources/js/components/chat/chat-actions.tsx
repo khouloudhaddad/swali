@@ -79,7 +79,8 @@ export function ChatActions({ conversation }: { conversation: Conversation }) {
                 <DialogContent>
                     <DialogTitle>Delete this chat?</DialogTitle>
                     <DialogDescription>
-                        "{conversation.title}" and all its messages will be gone.
+                        "{conversation.title}" and all its messages will be
+                        gone.
                     </DialogDescription>
 
                     <Form
