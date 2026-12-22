@@ -1,6 +1,5 @@
 import { usePage } from '@inertiajs/react';
 
-import AppLogoIcon from '@/components/app-logo-icon';
 import { MessageSquare } from 'lucide-react';
 
 export default function AppLogo() {
