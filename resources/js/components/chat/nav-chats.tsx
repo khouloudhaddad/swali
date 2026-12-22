@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/sidebar';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { show } from '@/routes/chat';
+import { ChatActions } from './chat-actions';
 
 export function NavChats() {
     const { conversations } = usePage().props;
@@ -31,6 +32,7 @@ export function NavChats() {
                                 <span>{conversation.title}</span>
                             </Link>
                         </SidebarMenuButton>
+                        <ChatActions conversation={conversation} />
                     </SidebarMenuItem>
                 ))}
             </SidebarMenu>

@@ -1,11 +1,14 @@
 <?php
 
 use App\Ai\Agents\Assistant;
+use App\Ai\Agents\TitleWriter;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 
 uses(RefreshDatabase::class);
+
+beforeEach(fn() => TitleWriter::fake(['Meeting Neema']));
 
 test('guests go to the login page', function () {
     $this->get('/chat')->assertRedirect('/login');
