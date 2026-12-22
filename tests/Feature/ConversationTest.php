@@ -80,5 +80,5 @@ test('you can rename and delete your chat, but not anyone else\'s', function () 
         ->delete("/chat/{$id}")
         ->assertRedirect('/chat');
 
-    expect(Conversation::findOrFail($id))->toBeNull();
+    expect(Conversation::find($id))->toBeNull();
 });
