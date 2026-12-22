@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Button } from '../ui/button';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Square } from 'lucide-react';
 
 export function Composer({
     onSend,
+    onStop,
     busy,
 }: {
     onSend: (text: string) => void;
+    onStop: () => void;
     busy: boolean;
 }) {
     const [text, setText] = useState('');
@@ -48,6 +50,25 @@ export function Composer({
             >
                 <ArrowUp />
             </Button>
+            {busy ? (
+                <Button
+                    type="button"
+                    size="icon"
+                    className="rounded-full"
+                    aria-label="Stop"
+                    onClick={onStop}
+                >
+                    <Square className="fill-current" />
+                </Button>
+            ) : (
+                <Button
+                    type="submit"
+                    size="icon"
+                    className="rounded-full"
+                    aria-label="Send"
+                    disabled={!text.trim()}
+                ></Button>
+            )}
         </form>
     );
 }
