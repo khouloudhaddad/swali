@@ -49,6 +49,9 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         ];
     }
 
+    /**
+     * @return MorphMany<Conversation, $this>
+     */
     public function conversations(): MorphMany{
         return $this->morphMany(Conversation::class, 'participant');
     }

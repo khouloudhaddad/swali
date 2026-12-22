@@ -38,7 +38,7 @@ class ChatController extends Controller
 
         $conversation ??= $user->conversations()->create([
             'id' => $request->id,
-            'title' => Str::limit($chat->message()?->content ?? 'New chat', 40),
+            'title' => Str::limit($chat->message()->content ?? 'New chat', 40),
         ]);
 
         return (new Assistant)
