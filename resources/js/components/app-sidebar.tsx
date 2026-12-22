@@ -16,6 +16,7 @@ import {
 import { dashboard } from '@/routes';
 import type { NavItem } from '@/types';
 import { index as chat } from '@/routes/chat';
+import { NavChats } from './chat/nav-chats';
 
 const mainNavItems: NavItem[] = [
     {
@@ -60,6 +61,7 @@ export function AppSidebar() {
 
             <SidebarContent>
                 <NavMain items={mainNavItems} />
+                <NavChats />
             </SidebarContent>
 
             <SidebarFooter>

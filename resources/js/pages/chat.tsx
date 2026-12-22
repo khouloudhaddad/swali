@@ -1,4 +1,4 @@
-import { Head } from "@inertiajs/react";
+import { Head, router } from "@inertiajs/react";
 import { index, stream } from "@/routes/chat";
 import { MessageList } from "@/components/chat/message-list";
 import { Composer } from "@/components/chat/composer";
@@ -6,16 +6,40 @@ import { EmptyState } from "@/components/chat/empty-state";
 import { useChat } from "@ai-sdk/react";
 import { xsrfHeader } from "@/lib/csrf";
 import { DefaultChatTransport } from 'ai';
+import type { UIMessage } from "ai";
 
-export default function Chat(){
-    const {messages, sendMessage, status} = useChat({
+type Props = {
+    id: string;
+    messages: UIMessage[];
+};
+
+export default function ChatPage(props: Props) {
+    return <Chat key={props.id} {...props} />
+}
+
+function Chat({ id, messages: saved }: Props) {
+    const { messages, sendMessage, status } = useChat({
+        id,
+        messages: saved,
         transport: new DefaultChatTransport({
             api: stream.url(),
             headers: xsrfHeader,
         }),
+        onFinish: ({ isError }) => {
+            if (!isError) {
+                router.reload({ only: ['conversations'] });
+            }
+        },
     });
 
-    const send = (text: string) => sendMessage({text});
+
+    function send(text: string) {
+        void sendMessage({ text });
+
+        if (!messages.length) {
+            router.replace({ url: show.url(id), preserveState: true });
+        }
+    }
 
     return (
         <>
@@ -23,15 +47,15 @@ export default function Chat(){
             <div className="flex h-[calc(100svh-6rem)] flex-col">
                 {messages.length ? (
                     <MessageList messages={messages} status={status} />
-                ): (
+                ) : (
                     <EmptyState onPick={send} />
                 )}
-               <Composer onSend={send} busy={status != 'ready'} />
+                <Composer onSend={send} busy={status != 'ready'} />
             </div>
         </>
     );
 }
 
-Chat.layout = {
-    Breadcrumbs: [{title: 'Chat', href: index()}],
+ChatPage.layout = {
+    Breadcrumbs: [{ title: 'Chat', href: index() }],
 };
