@@ -32,15 +32,18 @@ jobs:
       - name: Setup Application
         run: composer setup
 
-      - name: Fix formatting automatically
+      - name: Fix JavaScript formatting
         run: npm run check -- --fix
 
-      - name: Commit formatting fixes
+      - name: Fix PHP formatting
+        run: vendor/bin/pint --parallel
+
+      - name: Commit automatic formatting fixes
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: stefanzweifel/git-auto-commit-action@v6
         with:
-          commit_message: "style: auto-fix formatting"
-          file_pattern: 'resources/js/*'
+          commit_message: "style: automatic PHP and frontend formatting"
+          file_pattern: 'resources/js/* app/* routes/* tests/*'
 
       - name: Run CI Checks
         run: composer ci:check
