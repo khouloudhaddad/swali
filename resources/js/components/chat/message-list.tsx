@@ -22,7 +22,7 @@ export function MessageList({
     messages: UIMessage[];
     status: ChatStatus;
 }) {
-    const end = useRef<HTMLDListElement>(null);
+    const end = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         end.current?.scrollIntoView({ behavior: 'smooth' });

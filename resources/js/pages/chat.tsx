@@ -6,7 +6,8 @@ import { EmptyState } from '@/components/chat/empty-state';
 import { useChat } from '@ai-sdk/react';
 import { xsrfHeader } from '@/lib/csrf';
 import { DefaultChatTransport } from 'ai';
-import type { UIMessage } from 'ai';
+import type { UIMessage } from "ai";
+import { show } from '@/routes/chat';
 
 type Props = {
     id: string;
