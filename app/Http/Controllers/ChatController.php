@@ -26,29 +26,51 @@ class ChatController extends Controller
 
     public function stream(Request $request): StreamableAgentResponse
     {
-        $request->validate(['id' => ['required', 'uuid']]);
+        $validated = $request->validate([
+            'id' => ['required', 'uuid'],
+        ]);
 
         $chat = Vercel::chat($request);
         $user = $request->user();
 
-        $conversation = Conversation::find($request->id);
-        abort_if($conversation && ! $conversation->participant->is($user), 403);
+        $conversation = Conversation::query()
+            ->where('id', $validated['id'])
+            ->first();
+
+        abort_if(
+            $conversation && ! $conversation->participant->is($user),
+            403
+        );
+
+        if ($conversation && $request->input('trigger') === 'regenerate-message') {
+            $conversation->keepFirst(
+                count($request->input('messages', [])) - 1
+            );
+        }
 
         $isNew = $conversation === null;
 
         $conversation ??= $user->conversations()->create([
-            'id' => $request->id,
-            'title' => Str::limit($chat->message()->content ?? 'New chat', 40),
+            'id' => $validated['id'],
+            'title' => Str::limit(
+                $chat->message()->content ?? 'New chat',
+                40
+            ),
         ]);
 
         return (new Assistant)
             ->continue($conversation->id, as: $user)
             ->stream($chat)
             ->then(function () use ($isNew, $conversation, $chat) {
-                //First answer done: name the chat. If that fails, keep the old title.
+                // First answer done: name the chat.
                 if ($isNew) {
                     rescue(fn() => $conversation->update([
-                        'title' => Str::limit((new TitleWriter)->prompt($chat->message()->content)->text, 60),
+                        'title' => Str::limit(
+                            (new TitleWriter)
+                                ->prompt($chat->message()->content)
+                                ->text,
+                            60
+                        ),
                     ]));
                 }
             })
@@ -58,7 +80,10 @@ class ChatController extends Controller
     public function show(Request $request, string $conversation): Response
     {
         // Only your own conversations: anything else is a 404.
-        $conversation = $request->user()->conversations()->findOrFail($conversation);
+        $conversation = $request->user()
+            ->conversations()
+            ->whereKey($conversation)
+            ->firstOrFail();
 
         return Inertia::render('chat', [
             'id' => $conversation->id,
@@ -70,9 +95,15 @@ class ChatController extends Controller
 
     public function update(Request $request, string $conversation): RedirectResponse
     {
-        $request->user()->conversations()->findOrFail($conversation)->update(
-            $request->validate(['title' => ['required', 'string', 'max:100']])
-        );
+        $request->user()
+            ->conversations()
+            ->whereKey($conversation)
+            ->firstOrFail()
+            ->update(
+                $request->validate([
+                    'title' => ['required', 'string', 'max:100'],
+                ])
+            );
 
         return back();
     }
