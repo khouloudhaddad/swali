@@ -74,11 +74,11 @@ test('you can rename and delete your chat, but not anyone else\'s', function () 
     $this->actingAs($owner)
         ->patch("/chat/{$id}", ['title' => 'Arusha plans']);
 
-    expect(Conversation::find($id)->title)->toBe('Arusha plans');
+    expect(Conversation::findOrFail($id)->title)->toBe('Arusha plans');
 
     $this->actingAs($owner)
         ->delete("/chat/{$id}")
         ->assertRedirect('/chat');
 
-    expect(Conversation::find($id))->toBeNull();
+    expect(Conversation::findOrFail($id))->toBeNull();
 });
