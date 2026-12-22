@@ -2,6 +2,8 @@ import { ChatStatus, UIMessage } from 'ai';
 import { Thinking } from './thinking';
 import { Markdown } from './markdown';
 import { useEffect, useRef } from 'react';
+import { RotateCcw } from 'lucide-react';
+import { ErrorNote } from './error-note';
 
 export type ChatMessage = {
     id: string;
@@ -18,9 +20,11 @@ function textOf(message: UIMessage) {
 export function MessageList({
     messages,
     status,
+    onRegenerate,
 }: {
     messages: UIMessage[];
     status: ChatStatus;
+    onRegenerate: () => void;
 }) {
     const end = useRef<HTMLDivElement>(null);
 
@@ -43,7 +47,18 @@ export function MessageList({
                         <Markdown key={message.id}>{textOf(message)}</Markdown>
                     ),
                 )}
+                {status === 'ready' &&
+                    messages.at(-1)?.role === 'assistant' && (
+                        <button
+                            type="button"
+                            onClick={onRegenerate}
+                            className="-mt-4 flex items-center gap-1 self-start text-sm text-muted-foreground hover:text-foreground"
+                        >
+                            <RotateCcw className="size-3.5" /> Try again
+                        </button>
+                    )}
                 {status === 'submitted' && <Thinking />}
+                {status === 'error' && <ErrorNote onRetry={onRegenerate} />}
                 <div ref={end} />
             </div>
         </div>
