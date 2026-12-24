@@ -24,7 +24,7 @@ function ask(array $extra = []): array
             'role' => 'user',
             'parts' => [[
                 'type' => 'text',
-                'text' => 'Hello'
+                'text' => 'Hello',
             ]],
         ]],
     ];
@@ -35,7 +35,7 @@ test('your custom instructions reach the assistant', function () {
 
     $this->actingAs($user)
         ->patch('/settings/personalization', [
-            'instructions' => 'I live in Arusha. Keep it short.'
+            'instructions' => 'I live in Arusha. Keep it short.',
         ])
         ->assertRedirect('/settings/personalization');
 
@@ -55,7 +55,7 @@ test('smart mode asks the smart model first', function () {
         ->streamedContent();
 
     Assistant::assertPrompted(function (AgentPrompt $prompt) {
-        //dump($prompt->agent->smart ?? null);
+        // dump($prompt->agent->smart ?? null);
 
         return true;
     });

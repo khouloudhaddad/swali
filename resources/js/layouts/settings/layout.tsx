@@ -9,7 +9,7 @@ import { edit as editAppearance } from '@/routes/appearance';
 import { edit } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
 import type { NavItem } from '@/types';
-import { edit  as editPersonnalization } from '@/routes/personalization';
+import { edit as editPersonnalization } from '@/routes/personalization';
 
 const sidebarNavItems: NavItem[] = [
     {

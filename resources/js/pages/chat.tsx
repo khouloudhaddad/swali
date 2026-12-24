@@ -57,12 +57,12 @@ function Chat({ id, messages: saved }: Props) {
                 ) : (
                     <EmptyState onPick={send} />
                 )}
-                <Composer 
-                onSend={send} 
-                onStop={stop}
-                busy={status === 'submitted' || status === 'streaming'}
-                smart={smart}
-                onSmartChange={setSmart} 
+                <Composer
+                    onSend={send}
+                    onStop={stop}
+                    busy={status === 'submitted' || status === 'streaming'}
+                    smart={smart}
+                    onSmartChange={setSmart}
                 />
             </div>
         </>
