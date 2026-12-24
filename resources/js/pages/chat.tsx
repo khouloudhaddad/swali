@@ -21,7 +21,7 @@ export default function ChatPage(props: Props) {
 
 function Chat({ id, messages: saved }: Props) {
     const [smart, setSmart] = useState(false);
-    const { messages, sendMessage, status, stop, regenerate } = useChat({
+    const { messages, sendMessage, status, stop, regenerate, error } = useChat({
         id,
         messages: saved,
         transport: new DefaultChatTransport({
@@ -51,7 +51,8 @@ function Chat({ id, messages: saved }: Props) {
                     <MessageList 
                     messages={messages} 
                     status={status}
-                    onRegenerate={() => void regenerate({body: smart})}
+                    error={error}
+                    onRegenerate={() => void regenerate({body: {smart}})}
                     />
                 ) : (
                     <EmptyState onPick={send} />

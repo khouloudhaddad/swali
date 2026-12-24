@@ -58,7 +58,7 @@ export function MessageList({
                         </button>
                     )}
                 {status === 'submitted' && <Thinking />}
-                {status === 'error' && <ErrorNote onRetry={onRegenerate} />}
+                {status === 'error' && <ErrorNote error={error} onRetry={onRegenerate} />}
                 <div ref={end} />
             </div>
         </div>
