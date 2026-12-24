@@ -48,20 +48,20 @@ function Chat({ id, messages: saved }: Props) {
             <Head title="Chat" />
             <div className="flex h-[calc(100svh-6rem)] flex-col">
                 {messages.length ? (
-                    <MessageList 
-                    messages={messages} 
-                    status={status}
-                    onRegenerate={() => void regenerate({body: smart})}
+                    <MessageList
+                        messages={messages}
+                        status={status}
+                        onRegenerate={() => void regenerate({ body: smart })}
                     />
                 ) : (
                     <EmptyState onPick={send} />
                 )}
-                <Composer 
-                onSend={send} 
-                onStop={stop}
-                busy={status === 'submitted' || status === 'streaming'}
-                smart={smart}
-                onSmartChange={setSmart} 
+                <Composer
+                    onSend={send}
+                    onStop={stop}
+                    busy={status === 'submitted' || status === 'streaming'}
+                    smart={smart}
+                    onSmartChange={setSmart}
                 />
             </div>
         </>

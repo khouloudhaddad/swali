@@ -20,9 +20,10 @@ class Assistant implements Agent, Conversational, HasTools
 {
     use Promptable, RemembersConversations;
 
-    public function __construct(public bool $smart = false){}
+    public function __construct(public bool $smart = false) {}
 
-    public function provider(): array{
+    public function provider(): array
+    {
         return [
             'gemini' => $this->smart ? config('ai.providers.gemini.models.text.smartest') : null,
             'gemini-backup' => null,
@@ -42,7 +43,7 @@ class Assistant implements Agent, Conversational, HasTools
 
         $about = $this->conversationParticipant()?->instructions;
 
-        return $about ? $rules."\n\nWhat the user told you about themselves:\n". $about : $rules;
+        return $about ? $rules."\n\nWhat the user told you about themselves:\n".$about : $rules;
     }
 
     /**

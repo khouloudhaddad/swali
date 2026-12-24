@@ -12,7 +12,7 @@ export function Composer({
     onSend: (text: string) => void;
     onStop: () => void;
     busy: boolean;
-    smart: boolean,
+    smart: boolean;
     onSmartChange: (smart: boolean) => void;
 }) {
     const [text, setText] = useState('');
