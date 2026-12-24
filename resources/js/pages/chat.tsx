@@ -8,6 +8,7 @@ import { xsrfHeader } from '@/lib/csrf';
 import { DefaultChatTransport } from 'ai';
 import type { UIMessage } from 'ai';
 import { show } from '@/routes/chat';
+import { useState } from 'react';
 
 type Props = {
     id: string;
@@ -19,6 +20,7 @@ export default function ChatPage(props: Props) {
 }
 
 function Chat({ id, messages: saved }: Props) {
+    const [smart, setSmart] = useState(false);
     const { messages, sendMessage, status, stop, regenerate } = useChat({
         id,
         messages: saved,
@@ -46,18 +48,20 @@ function Chat({ id, messages: saved }: Props) {
             <Head title="Chat" />
             <div className="flex h-[calc(100svh-6rem)] flex-col">
                 {messages.length ? (
-                    <MessageList
-                        messages={messages}
-                        status={status}
-                        onRegenerate={() => void regenerate()}
+                    <MessageList 
+                    messages={messages} 
+                    status={status}
+                    onRegenerate={() => void regenerate({body: smart})}
                     />
                 ) : (
                     <EmptyState onPick={send} />
                 )}
-                <Composer
-                    onSend={send}
-                    onStop={stop}
-                    busy={status === 'submitted' || status === 'streaming'}
+                <Composer 
+                onSend={send} 
+                onStop={stop}
+                busy={status === 'submitted' || status === 'streaming'}
+                smart={smart}
+                onSmartChange={setSmart} 
                 />
             </div>
         </>

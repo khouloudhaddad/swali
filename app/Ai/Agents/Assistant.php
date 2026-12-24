@@ -2,6 +2,8 @@
 
 namespace App\Ai\Agents;
 
+use Laravel\Ai\Attributes\Provider;
+use Laravel\Ai\Attributes\Timeout;
 use Laravel\Ai\Concerns\RemembersConversations;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\Conversational;
@@ -12,20 +14,35 @@ use Laravel\Ai\Promptable;
 use Laravel\Ai\Providers\Tools\ProviderTool;
 use Stringable;
 
+#[Provider(['gemini', 'gemini-backup'])]
+#[Timeout(30)]
 class Assistant implements Agent, Conversational, HasTools
 {
     use Promptable, RemembersConversations;
+
+    public function __construct(public bool $smart = false){}
+
+    public function provider(): array{
+        return [
+            'gemini' => $this->smart ? config('ai.providers.gemini.models.text.smartest') : null,
+            'gemini-backup' => null,
+        ];
+    }
 
     /**
      * Get the instructions that the agent should follow.
      */
     public function instructions(): Stringable|string
     {
-        return <<<'TEXT'
+        $rules = <<<'TEXT'
         You are Swali, a friendly and clear assistant.
         Give direct answers first, then details if they help.
         Use Markdown: short paragraphes, lists and code blocks with a language.
         TEXT;
+
+        $about = $this->conversationParticipant()?->instructions;
+
+        return $about ? $rules."\n\nWhat the user told you about themselves:\n". $about : $rules;
     }
 
     /**
