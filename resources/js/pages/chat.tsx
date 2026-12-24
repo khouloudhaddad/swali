@@ -35,8 +35,8 @@ function Chat({ id, messages: saved }: Props) {
         },
     });
 
-    function send(text: string) {
-        void sendMessage({ text });
+    function send(text: string, files?: FileList) {
+        void sendMessage({ text, files }, {body: {smart}});
 
         if (!messages.length) {
             router.replace({ url: show.url(id), preserveState: true });

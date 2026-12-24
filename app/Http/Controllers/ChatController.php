@@ -28,6 +28,11 @@ class ChatController extends Controller
     {
         $validated = $request->validate([
             'id' => ['required', 'uuid'],
+            //Files arrive as message parts: only images and PDFs get through
+            'messages.*.parts.*.mediaType' => [
+                'nullable',
+                'in:image/png, image/jpeg,image/webp,image/gif,application/pdf'
+            ],
         ]);
 
         $chat = Vercel::chat($request);
