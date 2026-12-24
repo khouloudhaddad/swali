@@ -2,6 +2,7 @@
 
 namespace App\Ai\Agents;
 
+use App\Ai\Tools\Weather;
 use Laravel\Ai\Attributes\Provider;
 use Laravel\Ai\Attributes\Timeout;
 use Laravel\Ai\Concerns\RemembersConversations;
@@ -62,6 +63,7 @@ class Assistant implements Agent, Conversational, HasTools
      */
     public function tools(): iterable
     {
-        return [];
+        return [new Weather];
     }
+
 }

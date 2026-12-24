@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { ErrorNote } from './error-note';
 import { UserMessage } from './user-message';
+import { ToolCalls } from './tool-calls';
 
 export type ChatMessage = {
     id: string;
@@ -40,7 +41,10 @@ export function MessageList({
                     message.role === 'user' ? (
                         <UserMessage key={message.id} message={message} />
                     ) : (
-                        <Markdown key={message.id}>{textOf(message)}</Markdown>
+                        <div key={message.id} className='flex flex-col gap-3'>
+                            <ToolCalls message={message} />
+                            <Markdown>{textOf(message)}</Markdown>
+                        </div>
                     ),
                 )}
                 {status === 'ready' &&
