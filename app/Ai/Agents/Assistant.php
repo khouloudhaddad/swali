@@ -66,5 +66,4 @@ class Assistant implements Agent, Conversational, HasTools
     {
         return [new Weather];
     }
-
 }

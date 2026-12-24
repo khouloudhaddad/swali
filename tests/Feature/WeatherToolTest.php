@@ -2,9 +2,9 @@
 
 use App\Ai\Agents\Assistant;
 use App\Ai\Tools\Weather;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Laravel\Ai\Tools\Request;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 

@@ -17,4 +17,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('chat/{conversation}', [ChatController::class, 'destroy'])->name('chat.destroy');
 });
 
-require __DIR__ . '/settings.php';
+require __DIR__.'/settings.php';
