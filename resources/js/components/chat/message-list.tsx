@@ -4,6 +4,8 @@ import { Markdown } from './markdown';
 import { useEffect, useRef } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { ErrorNote } from './error-note';
+import { UserMessage } from './user-message';
+import { ToolCalls } from './tool-calls';
 
 export type ChatMessage = {
     id: string;
@@ -37,14 +39,12 @@ export function MessageList({
             <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8">
                 {messages.map((message) =>
                     message.role === 'user' ? (
-                        <div
-                            key={message.id}
-                            className="ml-auto max-w-[80%] rounded-3xl bg-muted px-5 py-2.5 whitespace-pre-wrap"
-                        >
-                            {textOf(message)}
-                        </div>
+                        <UserMessage key={message.id} message={message} />
                     ) : (
-                        <Markdown key={message.id}>{textOf(message)}</Markdown>
+                        <div key={message.id} className='flex flex-col gap-3'>
+                            <ToolCalls message={message} />
+                            <Markdown>{textOf(message)}</Markdown>
+                        </div>
                     ),
                 )}
                 {status === 'ready' &&
@@ -58,7 +58,7 @@ export function MessageList({
                         </button>
                     )}
                 {status === 'submitted' && <Thinking />}
-                {status === 'error' && <ErrorNote onRetry={onRegenerate} />}
+                {status === 'error' && <ErrorNote error={error} onRetry={onRegenerate} />}
                 <div ref={end} />
             </div>
         </div>

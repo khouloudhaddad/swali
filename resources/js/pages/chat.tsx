@@ -21,7 +21,7 @@ export default function ChatPage(props: Props) {
 
 function Chat({ id, messages: saved }: Props) {
     const [smart, setSmart] = useState(false);
-    const { messages, sendMessage, status, stop, regenerate } = useChat({
+    const { messages, sendMessage, status, stop, regenerate, error } = useChat({
         id,
         messages: saved,
         transport: new DefaultChatTransport({
@@ -35,8 +35,8 @@ function Chat({ id, messages: saved }: Props) {
         },
     });
 
-    function send(text: string) {
-        void sendMessage({ text });
+    function send(text: string, files?: FileList) {
+        void sendMessage({ text, files }, {body: {smart}});
 
         if (!messages.length) {
             router.replace({ url: show.url(id), preserveState: true });
@@ -48,10 +48,11 @@ function Chat({ id, messages: saved }: Props) {
             <Head title="Chat" />
             <div className="flex h-[calc(100svh-6rem)] flex-col">
                 {messages.length ? (
-                    <MessageList
-                        messages={messages}
-                        status={status}
-                        onRegenerate={() => void regenerate({ body: smart })}
+                    <MessageList 
+                    messages={messages} 
+                    status={status}
+                    error={error}
+                    onRegenerate={() => void regenerate({body: {smart}})}
                     />
                 ) : (
                     <EmptyState onPick={send} />
