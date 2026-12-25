@@ -22,10 +22,12 @@ function textOf(message: UIMessage) {
 export function MessageList({
     messages,
     status,
+    error,
     onRegenerate,
 }: {
     messages: UIMessage[];
     status: ChatStatus;
+    error: Error | undefined;
     onRegenerate: () => void;
 }) {
     const end = useRef<HTMLDivElement>(null);
@@ -41,7 +43,7 @@ export function MessageList({
                     message.role === 'user' ? (
                         <UserMessage key={message.id} message={message} />
                     ) : (
-                        <div key={message.id} className='flex flex-col gap-3'>
+                        <div key={message.id} className="flex flex-col gap-3">
                             <ToolCalls message={message} />
                             <Markdown>{textOf(message)}</Markdown>
                         </div>
@@ -58,7 +60,9 @@ export function MessageList({
                         </button>
                     )}
                 {status === 'submitted' && <Thinking />}
-                {status === 'error' && <ErrorNote error={error} onRetry={onRegenerate} />}
+                {status === 'error' && (
+                    <ErrorNote error={error} onRetry={onRegenerate} />
+                )}
                 <div ref={end} />
             </div>
         </div>
