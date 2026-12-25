@@ -24,17 +24,17 @@ The project explores modern AI integration in Laravel applications, real-time co
 
 ## 🚀 Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| [Laravel 13](https://laravel.com/) | Backend framework |
-| [PHP 8.3+](https://www.php.net/) | Backend language |
-| [Laravel AI SDK](https://laravel.com/docs/13.x/ai-sdk) | AI integration |
-| [Google Gemini](https://ai.google.dev/) | AI model provider |
-| [React 19](https://react.dev/) | Frontend library |
-| [Inertia.js 3](https://inertiajs.com/) | Frontend/backend integration |
-| [AI SDK React](https://ai-sdk.dev/) | Chat interface and streaming |
-| [Tailwind CSS 4](https://tailwindcss.com/) | Styling |
-| [Vite](https://vite.dev/) | Frontend tooling |
+| Technology                                             | Purpose                      |
+| ------------------------------------------------------ | ---------------------------- |
+| [Laravel 13](https://laravel.com/)                     | Backend framework            |
+| [PHP 8.3+](https://www.php.net/)                       | Backend language             |
+| [Laravel AI SDK](https://laravel.com/docs/13.x/ai-sdk) | AI integration               |
+| [Google Gemini](https://ai.google.dev/)                | AI model provider            |
+| [React 19](https://react.dev/)                         | Frontend library             |
+| [Inertia.js 3](https://inertiajs.com/)                 | Frontend/backend integration |
+| [AI SDK React](https://ai-sdk.dev/)                    | Chat interface and streaming |
+| [Tailwind CSS 4](https://tailwindcss.com/)             | Styling                      |
+| [Vite](https://vite.dev/)                              | Frontend tooling             |
 
 ## ⚡ Getting Started
 

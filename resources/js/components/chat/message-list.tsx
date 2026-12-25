@@ -22,10 +22,12 @@ function textOf(message: UIMessage) {
 export function MessageList({
     messages,
     status,
+    error,
     onRegenerate,
 }: {
     messages: UIMessage[];
     status: ChatStatus;
+    error: Error | undefined;
     onRegenerate: () => void;
 }) {
     const end = useRef<HTMLDivElement>(null);
